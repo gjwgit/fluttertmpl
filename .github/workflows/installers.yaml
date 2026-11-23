@@ -111,7 +111,7 @@ env:
   MACOS_APP_RELEASE_STAGING_PATH: build/macos/Build/Products/Release-staging
   MACOS_APP_RELEASE_DEV_PATH: build/macos/Build/Products/Release-dev
 
-  FLUTTER_VERSION: "3.47.8"
+  FLUTTER_VERSION: "3.50.1"
 
   # 20261029 gjw Every subosito/flutter-action step sets cache: true, so
   # the Flutter SDK and the pub packages are kept between runs, keyed on

@@ -103,6 +103,26 @@ or pass it directly:
 copier update --defaults --data 'comment=New desktop comment'
 ```
 
+### Updating to Flutter 3.50
+
+From v0.8.9 the workflows build with Flutter 3.50.1 and the android
+files carry Gradle 9.5.0, AGP 9.3.1 and Kotlin 2.4.20, the versions of
+Flutter's own app template. Flutter 3.50 deprecates
+`package:flutter/material.dart`, and the CI analyze job runs with
+`--fatal-infos`, so an app moves to `package:material_ui` as it updates:
+
+```bash
+flutter pub add material_ui solidui:^2.0.0 solidpod:^2.0.0 \
+    markdown_tooltip:^1.0.0
+dart fix --apply
+make import_order_fix
+```
+
+`material_ui` is a separate copy of the Material library, not a
+re-export, so an app moves together with every package it shares
+Material types with: solidui 2.0, solidpod 2.0 and markdown_tooltip 1.0
+are already on `material_ui`.
+
 ## Release a template change
 
 Commit, then tag the release. Apps update to the latest tag.
@@ -119,4 +139,3 @@ repository's `.github/workflows/`, triggered only by `workflow_call`. Each
 app's rendered caller pins them to the template version the app was last
 updated to, so `make update` moves the app's files and its workflows
 together. A fix to a workflow reaches an app with its next `make update`.
-
