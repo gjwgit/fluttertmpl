@@ -17,7 +17,11 @@ on:
   workflow_call:
 
 env:
-  FLUTTER_VERSION: '3.50.1'
+  # 20261208 gjw 3.x lets subosito/flutter-action pick the latest 3.x
+  # release on the stable channel, so CI follows Flutter updates
+  # without editing this file.
+
+  FLUTTER_VERSION: '3.x'
 
 jobs:
 
@@ -25,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -37,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -56,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -68,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -81,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -94,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -107,7 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 18
@@ -120,7 +124,7 @@ jobs:
     permissions:
       issues: write # required for peter-evans/create-issue-from-file
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Link Checker
         id: lychee
@@ -150,14 +154,14 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: make locmax
 
   copyright:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check copyright headers
         run: |
           # Find Dart files without proper copyright headers, excluding generated files
@@ -194,7 +198,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.repository.private == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check for batch test commands
         run: |
           # Check for disallowed "flutter test integration_test/" usage in scripts/workflows
