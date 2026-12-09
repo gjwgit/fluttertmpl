@@ -9,6 +9,7 @@ updating an app to a new release.
 
 ## 0.8 Installers and Flutter 3.50
 
++ Upload versioned inno exe only for make winget [0.8.15 20261210 gjw]
 + Build with latest Flutter 3.x and actions/checkout v7 [0.8.14 20261208 gjw]
 + Install GTK, X11 and Xi packages for the CI test job [0.8.13 20261206 gjw]
 + Report the Snap Store stable version before an upload [0.8.13 20261201 gjw]

@@ -28,10 +28,22 @@ URL="{{ install.url }}${EXE}"
 DIR="installers/winget/manifests/{{ winget[0] | lower }}/{{ winget }}/${NAME}/${VER}"
 MV=1.10.0
 
+HOST={{ install.host }}
+FLDR={{ install.folder }}
+
 if [[ ! -f ${LOCAL} ]]; then
     echo "Error: ${LOCAL} not found. Run 'make ginstall' first."
     exit 1
 fi
+
+# 20261210 gjw A winget manifest pins the installer's SHA256, so it
+# needs a URL whose file never changes. `make ginstall` uploads only
+# the unversioned exe, so put the archived one on the server under its
+# versioned name here, for just the releases sent to winget.
+
+echo "Installing as ${HOST}:${FLDR}${EXE}"
+rsync -avzh ${LOCAL} ${HOST}:${FLDR}${EXE}
+ssh ${HOST} "cd ${FLDR}; chmod 0644 ${EXE}"
 
 # The manifest pins the hash of what the URL serves, so confirm that
 # is the archived file before writing it down.
