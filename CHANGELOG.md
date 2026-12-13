@@ -9,6 +9,7 @@ updating an app to a new release.
 
 ## 0.8 Installers and Flutter 3.50
 
++ Skip generated code in the CI unused files check [0.8.16 20261213 gjw]
 + Upload versioned inno exe only for make winget [0.8.15 20261210 gjw]
 + Build with latest Flutter 3.x and actions/checkout v7 [0.8.14 20261208 gjw]
 + Install GTK, X11 and Xi packages for the CI test job [0.8.13 20261206 gjw]

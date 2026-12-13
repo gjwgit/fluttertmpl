@@ -92,7 +92,13 @@ jobs:
           flutter-version: ${{env.FLUTTER_VERSION}}
       - run: flutter pub get
       - run: dart pub global activate dart_code_metrics
-      - run: metrics check-unused-files --disable-sunset-warning lib
+      # Generated code (protoc's *.pb*.dart, build_runner's *.g.dart and the
+      # like) is used only in part, so is left out, as `make unused_files`
+      # leaves it out locally.
+
+      - run: >-
+          metrics check-unused-files --disable-sunset-warning
+          --exclude '/**.{g,freezed,pb,pbenum,pbjson,pbgrpc}.dart' lib
 
   import_order:
     runs-on: ubuntu-latest
