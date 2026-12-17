@@ -262,7 +262,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download the bundle
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: ${{env.APP}}-linux-bundle
 
@@ -313,7 +313,7 @@ jobs:
     steps:
 
       - name: Download the bundle
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: ${{env.APP}}-linux-bundle
 
@@ -358,7 +358,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download the bundle
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: ${{env.APP}}-linux-bundle
 
@@ -416,7 +416,7 @@ jobs:
 
       - name: Download the bundle
         if: hashFiles('installers/flatpak/**') != ''
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: ${{env.APP}}-linux-bundle
 
@@ -452,7 +452,7 @@ jobs:
   #   if: startsWith(github.ref, 'refs/tags/v')
   #   steps:
   #     - name: Download snap artifact
-  #       uses: actions/download-artifact@v6
+  #       uses: actions/download-artifact@v7
   #       with:
   #         name: snap-package
 
@@ -1286,7 +1286,7 @@ jobs:
       # android/app/build.gradle.kts compiles against JVM 17.
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'

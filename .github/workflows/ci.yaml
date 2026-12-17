@@ -118,7 +118,7 @@ jobs:
     if: github.event.repository.private == false
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 18
       - run: npm install -g markdownlint-cli
@@ -150,7 +150,7 @@ jobs:
 
       # - name: Create Issue From File
       #   if: steps.lychee.outputs.exit_code != 0
-      #   uses: peter-evans/create-issue-from-file@v5
+      #   uses: peter-evans/create-issue-from-file@v6
       #   with:
       #     title: Link Checker Report
       #     content-filepath: ./lychee/out.md

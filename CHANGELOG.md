@@ -9,6 +9,7 @@ updating an app to a new release.
 
 ## 0.8 Installers and Flutter 3.50
 
++ Actions on Node.js 24: download-artifact v7, setup-java v5, setup-node v5, create-issue-from-file v6 [0.8.17 20261217 gjw]
 + Skip generated code in the CI unused files check [0.8.16 20261213 gjw]
 + Upload versioned inno exe only for make winget [0.8.15 20261210 gjw]
 + Build with latest Flutter 3.x and actions/checkout v7 [0.8.14 20261208 gjw]
