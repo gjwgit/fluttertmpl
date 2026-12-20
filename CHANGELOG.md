@@ -9,6 +9,7 @@ updating an app to a new release.
 
 ## 0.8 Installers and Flutter 3.50
 
++ make bump no longer runs make prep, so run prep first [0.8.18 20261221 gjw]
 + Actions on Node.js 24: download-artifact v7, setup-java v5, setup-node v5, create-issue-from-file v6 [0.8.17 20261217 gjw]
 + Skip generated code in the CI unused files check [0.8.16 20261213 gjw]
 + Upload versioned inno exe only for make winget [0.8.15 20261210 gjw]
